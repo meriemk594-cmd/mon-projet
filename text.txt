@@ -1,0 +1,19 @@
+mkdir -p mon_projet
+%cd mon_projet
+!echo "Bonjour Git et GitHub depuis Colab" > texte.txt#
+1️⃣ Initialiser le dépôt Git directement avec la branche 'main'
+!git init -b main
+# 2️⃣ Configurer Git (nom et e-mail)
+!git config user.name "raniakebieche"
+!git config user.email "meriemk594@gmail.com"
+# 3️⃣ Ajouter les fichiers et créer un commit
+!git add .
+!git commit -m "Premier commit depuis Colab"
+# 4️⃣ Ajouter le dépôt distant avec ton token GitHub
+from getpass import getpass
+import os
+token = getpass('Entre ton GitHub token : ')
+os.environ['GITHUB_TOKEN'] = token
+!git remote add origin https://github.com/meriemk594-cmd/rania.git
+# 🚀 Forcer l'envoi et écraser le contenu distant
+!git push origin main --force
